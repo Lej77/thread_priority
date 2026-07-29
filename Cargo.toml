@@ -1,0 +1,21 @@
+[package]
+name = "thread_priority"
+# When updating:
+# - Generate README.md using `cargo rdme`.
+# - Generate documentation using `cargo doc` to check for broken links.
+version = "0.1.0"
+authors = ["Lej77 <31554212+Lej77@users.noreply.github.com>"]
+license = "MIT OR Apache-2.0"
+edition = "2018"
+description = "Set process and thread priority for Windows."
+
+[features]
+default = []
+
+[dependencies]
+num-traits = "0.2.6"
+num-derive = "0.4.0"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["processthreadsapi"]}
+windows-error = "1.1.0"
